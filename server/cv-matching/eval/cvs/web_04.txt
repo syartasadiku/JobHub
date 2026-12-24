@@ -1,0 +1,15 @@
+Carlos Ortega
+Boulder, Colorado
+
+EXPERIENCE
+Linux Systems Administrator, DataVault Inc.         May 2016 - Present
+- Administer Linux servers running Apache and Nginx, manage firewalls and VPN.
+- Server monitoring, patching, backup and recovery procedures, shell scripting with Bash.
+- Maintain cloud infrastructure on AWS and Azure.
+- Strong focus on cybersecurity and hardening.
+
+Network Technician, Rocky Networks                  2013 - 2016
+- Installed and supported office networks.
+
+EDUCATION
+Bachelor of Science in Computer Science, University of Colorado Boulder

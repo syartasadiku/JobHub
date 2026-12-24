@@ -1,0 +1,18 @@
+Mirela Basha
+Tirana, Albania
+
+PROFESSIONAL EXPERIENCE
+Python Developer, DataWorks                         Jan 2019 - Present
+- Built web services with Python, Django and PostgreSQL.
+- Wrote front-end components in React and TypeScript.
+- Containerised applications with Docker and deployed on Azure.
+- Worked in Scrum sprints, used Git and Jira daily.
+
+Backend Developer, SoftHouse                        2016 - 2018
+- Maintained REST APIs and wrote unit tests.
+
+EDUCATION
+Master of Science in Informatics, University of Tirana
+
+SKILLS
+Python, Django, PostgreSQL, React, TypeScript, Docker, Azure, Git, Scrum

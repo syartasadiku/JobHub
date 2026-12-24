@@ -1,0 +1,124 @@
+skill,aliases,category
+javascript,js|ecmascript,programming
+typescript,,programming
+python,,programming
+java,,programming
+c#,csharp,programming
+c++,cpp,programming
+php,,programming
+perl,,programming
+ruby,,programming
+golang,go lang,programming
+swift,,programming
+kotlin,,programming
+shell scripting,bash|powershell|bash scripting,programming
+sql,,database
+mysql,my sql,database
+postgresql,postgres,database
+sql server,microsoft sql server|mssql,database
+mongodb,mongo,database
+nosql,no sql,database
+redis,,database
+hibernate,orm|object-relational mapping|object relational mapping,database
+html,html5,web
+css,css3,web
+sass,scss,web
+react,reactjs|react.js,framework
+angular,angularjs|angular.js,framework
+vue,vuejs|vue.js,framework
+node.js,nodejs|node js,framework
+express.js,expressjs,framework
+spring boot,springboot|spring framework|spring,framework
+django,,framework
+flask,,framework
+laravel,,framework
+ruby on rails,rails,framework
+.net,dotnet|asp.net|.net core,framework
+sequelize,,framework
+bootstrap,,web
+tailwind,tailwind css|tailwindcss,web
+docker,containerization,devops
+kubernetes,k8s,devops
+aws,amazon web services,cloud
+azure,microsoft azure,cloud
+google cloud,gcp,cloud
+cdn,content delivery network,cloud
+git,,tools
+github,,tools
+gitlab,,tools
+ci/cd,cicd|continuous integration|continuous delivery,devops
+jenkins,,devops
+linux,,systems
+windows server,,systems
+apache,apache server,systems
+nginx,,systems
+iis,,systems
+web server administration,web server|system administration|sysadmin|server administration,systems
+backup and recovery,backups|disaster recovery|data backup,systems
+rest api,restful|rest apis|rest,web
+graphql,,web
+microservices,microservice,architecture
+agile,,methodology
+scrum,,methodology
+kanban,,methodology
+jira,,tools
+test-driven development,tdd|test-driven|test driven,engineering
+machine learning,,data
+deep learning,,data
+tensorflow,,data
+pytorch,,data
+pandas,,data
+numpy,,data
+data analysis,data analytics,data
+web analytics,google analytics|website traffic,data
+power bi,powerbi,data
+tableau,,data
+excel,microsoft excel|ms excel,office
+cybersecurity,cyber security|information security|data protection,security
+networking,computer networks,systems
+wordpress,,cms
+joomla,,cms
+seo,search engine optimization,marketing
+figma,,design
+photoshop,adobe photoshop,design
+ui/ux,ux design|ui design,design
+software testing,unit testing|qa testing|test automation,engineering
+oop,object-oriented programming|object oriented programming,engineering
+data structures,algorithms,engineering
+project management,,business
+accounting,,business
+bookkeeping,,business
+financial analysis,financial reporting,business
+budgeting,,business
+marketing,digital marketing,business
+sales,,business
+customer service,customer support,business
+crm,salesforce,business
+dental hygiene,dental hygienist|oral hygiene,healthcare
+scaling and root planing,root planing|scaling,healthcare
+patient care,patient assessment|patient assessments,healthcare
+patient education,educate patients|educating patients,healthcare
+preventive dentistry,sealants|fluoride|preventative care|preventive care,healthcare
+infection control,sterilization|sterilize instruments,healthcare
+radiography,dental radiographs|radiographs|x-ray|x-rays,healthcare
+medical records,patient records|medical history|record-keeping,healthcare
+dental assisting,dental assistant|chairside assisting,healthcare
+cpr,cpr certification|cpr certified,healthcare
+legal research,westlaw|lexisnexis,legal
+litigation,,legal
+contract drafting,drafting contracts|draft contracts|contract law|contract review|contracts,legal
+corporate law,commercial law,legal
+intellectual property,ip law|patents|trademarks,legal
+criminal law,,legal
+family law,,legal
+court representation,represent clients in court|represented clients in court|court hearings|court appearances|courtroom,legal
+mediation,arbitration,legal
+legal counsel,legal advice|legal counseling|advise clients|advised clients,legal
+regulatory compliance,legal compliance|compliance,legal
+negotiation,,legal
+communication,communication skills,soft
+teamwork,team collaboration|collaboration|team player,soft
+problem solving,problem-solving,soft
+leadership,,soft
+time management,,soft
+analytical skills,analytical thinking,soft

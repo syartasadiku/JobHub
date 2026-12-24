@@ -1,0 +1,58 @@
+[
+  {
+    "id": 7,
+    "file": "test/jobs/job_7.html",
+    "position": "Financial Manager",
+    "education": "masters",
+    "location": "Prizren",
+    "group": "Management"
+  },
+  {
+    "id": 8,
+    "file": "test/jobs/job_8.html",
+    "position": "Database Administrator",
+    "education": "none",
+    "location": "Gjilan",
+    "group": "Computer and Mathematical"
+  },
+  {
+    "id": 11,
+    "file": "test/jobs/job_11.html",
+    "position": "Graphic Designer",
+    "education": "bachelors",
+    "location": "Durres",
+    "group": "Arts, Design, Entertainment, Sports, and Media"
+  },
+  {
+    "id": 12,
+    "file": "test/jobs/job_12.html",
+    "position": "Telemarketer",
+    "education": "none",
+    "location": "Tirana",
+    "group": "Sales and Related"
+  },
+  {
+    "id": 13,
+    "file": "test/jobs/job_13.html",
+    "position": "Telecommunications Engineering Specialist",
+    "education": "masters",
+    "location": "Prishtine",
+    "group": "Computer and Mathematical"
+  },
+  {
+    "id": 15,
+    "file": "test/jobs/job_15.html",
+    "position": "Network and Computer Systems Administrator",
+    "education": "bachelors",
+    "location": "Frankfurt",
+    "group": "Computer and Mathematical"
+  },
+  {
+    "id": 5,
+    "file": "test/jobs/job_5.html",
+    "position": "Chief Executive",
+    "education": "phd",
+    "location": "Hamburg",
+    "group": "Management"
+  }
+]

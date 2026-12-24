@@ -1,0 +1,16 @@
+Valon Rexhepi
+Ferizaj, Kosovo
+
+EXPERIENCE
+IT Support Technician, CityNet                      Feb 2019 - Present
+- Installed and repaired computers, configured networks and printers.
+- Automated small repetitive tasks with PowerShell scripts.
+- Supported employees with software problems and documented solutions.
+
+Helpdesk Assistant, TechPoint                       2017 - 2019
+- Answered support calls, used a ticketing system.
+
+EDUCATION
+Associate degree in Information Technology, Vocational School Ferizaj
+
+Currently completing an online course in Python and web development.

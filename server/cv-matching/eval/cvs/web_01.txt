@@ -1,0 +1,20 @@
+Daniel Brooks
+Denver, Colorado, USA | daniel.brooks@example.com
+
+SUMMARY
+Web administrator with 9 years of experience running company websites and hosting environments.
+
+EXPERIENCE
+Web Administrator, Mile High Media                  Feb 2020 - Present
+- Install, configure and maintain Apache, Nginx and IIS web servers.
+- Monitor website performance and uptime, apply security patches and software updates.
+- Manage WordPress and Joomla sites, write PHP and JavaScript, HTML5 and CSS3 for new features.
+- MySQL and SQL Server database management, backups and disaster recovery.
+- Analyse website traffic with Google Analytics, ensure data protection compliance.
+- Hosted services on AWS.
+
+Webmaster, Peak Hosting                             2017 - 2020
+- Technical support and troubleshooting for hosting customers.
+
+EDUCATION
+Bachelor of Science in Information Systems, University of Colorado Denver

@@ -1,0 +1,22 @@
+Arben Krasniqi
+Ferizaj, Kosovo | arben.k@example.com
+
+SUMMARY
+Software developer with 9 years of experience building web applications in Java and JavaScript.
+
+EXPERIENCE
+Senior Software Developer, Nova Soft                Mar 2020 - Present
+- Developed REST APIs in Java with Hibernate and a MySQL database.
+- Built front-end modules in Angular and JavaScript.
+- Maintained C++ components of a legacy desktop product.
+- Worked in Agile/Scrum teams, test-driven development, code reviews in Git.
+- Deployed services to AWS.
+
+Software Developer, Pixel Labs                      2017 - 2020
+- Implemented features in Java and JavaScript, wrote unit tests, fixed production bugs.
+
+EDUCATION
+Bachelor of Science in Computer Science, University of Prishtina, 2013 - 2017
+
+SKILLS
+Java, JavaScript, C++, Angular, Hibernate, MySQL, Git, Agile, AWS

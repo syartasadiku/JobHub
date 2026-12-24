@@ -1,0 +1,29 @@
+cv_file,own_job_group,own_job_relevance,category
+dent_01.txt,dent,3,strong match
+dent_02.txt,dent,3,"strong match, described without the usual keywords (synonyms)"
+dent_03.txt,dent,2,partial match: right field but junior
+dent_04.txt,dent,2,"partial match: dental assistant, no hygienist licence"
+dent_05.txt,dent,1,adjacent field: registered nurse
+dent_06.txt,dent,0,"keyword stuffing: skills copied from the job, no real experience"
+dent_07.txt,dent,0,irrelevant profile with matching city and degree level
+dev_01.txt,dev,3,strong match
+dev_02.txt,dev,3,"strong match, described without the usual keywords (synonyms)"
+dev_03.txt,dev,2,partial match: right field but junior
+dev_04.txt,dev,2,"partial match: right field, different stack (Python/Django/React)"
+dev_05.txt,dev,1,adjacent field: IT support technician
+dev_06.txt,dev,0,"keyword stuffing: skills copied from the job, no real experience"
+dev_07.txt,dev,0,irrelevant profile with matching city and degree level
+law_01.txt,law,3,strong match
+law_02.txt,law,3,"strong match, described without the usual keywords (synonyms)"
+law_03.txt,law,2,partial match: right field but junior
+law_04.txt,law,2,"partial match: in-house counsel, little court work"
+law_05.txt,law,1,"adjacent field: paralegal, not admitted to the bar"
+law_06.txt,law,0,"keyword stuffing: skills copied from the job, no real experience"
+law_07.txt,law,0,irrelevant profile with matching city and degree level
+web_01.txt,web,3,strong match
+web_02.txt,web,3,"strong match, described without the usual keywords (synonyms)"
+web_03.txt,web,2,partial match: right field but junior
+web_04.txt,web,2,partial match: Linux sysadmin without CMS/web content work
+web_05.txt,web,1,adjacent field: digital marketer who manages WordPress sites
+web_06.txt,web,0,"keyword stuffing: skills copied from the job, no real experience"
+web_07.txt,web,0,irrelevant profile with matching city and degree level

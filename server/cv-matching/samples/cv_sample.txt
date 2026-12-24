@@ -1,0 +1,15 @@
+John Doe
+Tirana, Albania
+
+Experience
+Software Developer, Alpha Tech        Jan 2021 - Present
+Built REST APIs with Node.js and Express.js, used MySQL and MongoDB.
+Frontend in React and Bootstrap. Used Git, Docker and Agile/Scrum.
+
+Junior Web Developer, WebStudio       2019 - 2020
+HTML, CSS, JavaScript and PHP projects.
+
+Education
+Bachelor in Computer Science, University of Tirana   2015 - 2019
+
+Skills: JavaScript, Node.js, React, MySQL, Docker, Git, teamwork

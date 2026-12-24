@@ -1,0 +1,13 @@
+dev_06.txt vs job 14 Software Developer  (words: 53)
+required skills:
+  javascript                 claimed-only (50% credit)
+  java                       claimed-only (50% credit)
+  c++                        claimed-only (50% credit)
+  hibernate                  claimed-only (50% credit)
+  angular                    claimed-only (50% credit)
+  git                        claimed-only (50% credit)
+  agile                      claimed-only (50% credit)
+  test-driven development    claimed-only (50% credit)
+cv.skills      : ["javascript","java","c++","sql","mysql","hibernate","react","angular","node.js","docker","kubernetes","aws","azure","google cloud","git","agile","scrum","test-driven development","sales","customer service","problem solving","leadership"]
+evidencedSkills: ["sales","customer service"]
+total score    : 45.59 (semantic method: embeddings)

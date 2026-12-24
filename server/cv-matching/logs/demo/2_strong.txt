@@ -1,0 +1,13 @@
+dev_01.txt vs job 14 Software Developer  (words: 119)
+required skills:
+  javascript                 evidenced
+  java                       evidenced
+  c++                        evidenced
+  hibernate                  evidenced
+  angular                    evidenced
+  git                        evidenced
+  agile                      evidenced
+  test-driven development    evidenced
+cv.skills      : ["javascript","java","c++","mysql","hibernate","angular","aws","git","rest api","agile","scrum","test-driven development"]
+evidencedSkills: ["javascript","java","c++","mysql","hibernate","angular","aws","git","rest api","agile","scrum","test-driven development"]
+total score    : 95.79 (semantic method: embeddings)

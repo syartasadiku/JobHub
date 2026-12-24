@@ -1,0 +1,21 @@
+Folder: C:\Users\USER\Documents\ubt\JobHub\server\cv-matching\eval\test\cvs
+Found 74 files: 74 readable (pdf/docx/txt), 0 not supported
+┌─────────┬─────────────┬───────┬──────┬────────┬───────┬────────────┬────────┬─────────────────────────┐
+│ (index) │    file     │ words │ lang │ skills │ years │    edu     │ status │          flags          │
+├─────────┼─────────────┼───────┼──────┼────────┼───────┼────────────┼────────┼─────────────────────────┤
+│    0    │ 't_050.pdf' │  356  │ 'en' │   5    │  1.8  │ 'unknown'  │  'OK'  │ 'no-education-detected' │
+│    1    │ 't_051.pdf' │  651  │ 'en' │   6    │  2.8  │ 'unknown'  │  'OK'  │ 'no-education-detected' │
+│    2    │ 't_052.pdf' │  760  │ 'en' │   9    │ 31.2  │  'master'  │  'OK'  │           ''            │
+│    3    │ 't_053.pdf' │  802  │ 'en' │   8    │ 22.8  │ 'unknown'  │  'OK'  │ 'no-education-detected' │
+│    4    │ 't_054.pdf' │  551  │ 'en' │   10   │ 19.6  │ 'bachelor' │  'OK'  │           ''            │
+│    5    │ 't_055.pdf' │  717  │ 'en' │   6    │ 15.2  │ 'unknown'  │  'OK'  │ 'no-education-detected' │
+│    6    │ 't_056.pdf' │  700  │ 'en' │   5    │  35   │ 'bachelor' │  'OK'  │           ''            │
+│    7    │ 't_057.pdf' │  491  │ 'en' │   7    │ 10.2  │ 'unknown'  │  'OK'  │ 'no-education-detected' │
+│    8    │ 't_058.pdf' │  208  │ 'en' │   6    │ 19.1  │ 'unknown'  │  'OK'  │ 'no-education-detected' │
+│    9    │ 't_059.pdf' │  481  │ 'en' │   7    │ 24.2  │ 'bachelor' │  'OK'  │           ''            │
+└─────────┴─────────────┴───────┴──────┴────────┴───────┴────────────┴────────┴─────────────────────────┘
+
+SUMMARY: 10 CVs checked | OK 10 | WARN 0 | FAIL 0
+flags: {"no-education-detected":6}
+languages: {"en":10}
+Saved tools/resume_check.csv

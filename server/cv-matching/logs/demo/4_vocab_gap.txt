@@ -1,0 +1,13 @@
+dev_02.txt vs job 14 Software Developer  (words: 123)
+required skills:
+  javascript                 MISSING
+  java                       MISSING
+  c++                        MISSING
+  hibernate                  MISSING
+  angular                    MISSING
+  git                        MISSING
+  agile                      MISSING
+  test-driven development    MISSING
+cv.skills      : []
+evidencedSkills: []
+total score    : 48.16 (semantic method: embeddings)

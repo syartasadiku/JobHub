@@ -1,0 +1,166 @@
+CVs: 74   jobs: 7   label rows missing (treated as 0): 0
+  job 7 Financial Manager: 8 relevant CVs (relevance >= 2) out of 74
+  job 8 Database Administrator: 3 relevant CVs (relevance >= 2) out of 74
+  job 11 Graphic Designer: 6 relevant CVs (relevance >= 2) out of 74
+  job 12 Telemarketer: 5 relevant CVs (relevance >= 2) out of 74
+  job 13 Telecommunications Engineering Specialist: 3 relevant CVs (relevance >= 2) out of 74
+  job 15 Network and Computer Systems Administrator: 8 relevant CVs (relevance >= 2) out of 74
+  job 5 Chief Executive: 4 relevant CVs (relevance >= 2) out of 74
+
+Loading embedding model (first run downloads it)...
+
+1) METHOD COMPARISON (mean over jobs; ties averaged between worst and best order)
+┌─────────┬───────────────────────────────┬───────┬───────┬─────────┬───────┬──────────┐
+│ (index) │            method             │  P@3  │  P@5  │ nDCG@10 │  MRR  │ Spearman │
+├─────────┼───────────────────────────────┼───────┼───────┼─────────┼───────┼──────────┤
+│    0    │   'TF-IDF keyword baseline'   │ 0.524 │ 0.429 │  0.692  │ 0.786 │   0.51   │
+│    1    │      'Skill match only'       │ 0.548 │  0.5  │  0.574  │ 0.756 │  0.458   │
+│    2    │       'Embeddings only'       │ 0.429 │ 0.429 │  0.545  │ 0.573 │  0.446   │
+│    3    │ 'Hybrid (lexical similarity)' │ 0.619 │ 0.571 │  0.622  │ 0.857 │  0.457   │
+│    4    │     'Hybrid (embeddings)'     │ 0.619 │ 0.486 │  0.639  │ 0.893 │  0.459   │
+└─────────┴───────────────────────────────┴───────┴───────┴─────────┴───────┴──────────┘
+
+   nDCG@10 per job
+┌─────────┬───────────────────────────────┬───────────────────┬────────────────────────┬──────────────────┬──────────────┬───────────────────────────────────────────┬────────────────────────────────────────────┬─────────────────┐
+│ (index) │            method             │ Financial Manager │ Database Administrator │ Graphic Designer │ Telemarketer │ Telecommunications Engineering Specialist │ Network and Computer Systems Administrator │ Chief Executive │
+├─────────┼───────────────────────────────┼───────────────────┼────────────────────────┼──────────────────┼──────────────┼───────────────────────────────────────────┼────────────────────────────────────────────┼─────────────────┤
+│    0    │   'TF-IDF keyword baseline'   │       0.706       │         0.527          │      0.914       │    0.597     │                   0.46                    │                   0.968                    │      0.671      │
+│    1    │      'Skill match only'       │       0.724       │         0.521          │      0.831       │    0.538     │                   0.155                   │                   0.805                    │      0.445      │
+│    2    │       'Embeddings only'       │       0.247       │         0.834          │      0.911       │    0.173     │                   0.427                   │                   0.972                    │      0.254      │
+│    3    │ 'Hybrid (lexical similarity)' │       0.68        │         0.442          │      0.911       │    0.665     │                   0.182                   │                   0.921                    │      0.556      │
+│    4    │     'Hybrid (embeddings)'     │       0.633       │         0.671          │      0.924       │    0.547     │                   0.313                   │                   0.906                    │      0.475      │
+└─────────┴───────────────────────────────┴───────────────────┴────────────────────────┴──────────────────┴──────────────┴───────────────────────────────────────────┴────────────────────────────────────────────┴─────────────────┘
+
+2) ABLATION of Hybrid (embeddings) (mean nDCG@10 over jobs; a large drop means the component matters)
+┌──────────────────────────────────┬────────┐
+│             (index)              │ Values │
+├──────────────────────────────────┼────────┤
+│ all components (default weights) │ 0.639  │
+│         without semantic         │ 0.578  │
+│          without skills          │ 0.572  │
+│        without experience        │ 0.638  │
+│        without education         │ 0.612  │
+│         without location         │ 0.638  │
+│          semantic only           │ 0.553  │
+│           skills only            │ 0.574  │
+│         experience only          │ 0.534  │
+│          education only          │ 0.455  │
+│          location only           │  0.5   │
+└──────────────────────────────────┴────────┘
+
+3) WEIGHT TUNING with leave-one-job-out cross-validation, weights constrained to {"semantic":[0.2,0.6],"skills":[0.1,0.5],"experience":[0.05,0.25],"education":[0,0.2],"location":[0,0.1]}
+┌─────────┬───────────────────────────────────────────────────┬─────────────────────────────────────────────┬──────────────────────┬────────────────────┐
+│ (index) │                   held-out job                    │      weights learned on the other jobs      │ default weights nDCG │ tuned weights nDCG │
+├─────────┼───────────────────────────────────────────────────┼─────────────────────────────────────────────┼──────────────────────┼────────────────────┤
+│    0    │              'Financial Manager (7)'              │ 'sem 40 | ski 15 | exp 25 | edu 20 | loc 0' │        0.633         │        0.58        │
+│    1    │           'Database Administrator (8)'            │ 'sem 55 | ski 30 | exp 5 | edu 10 | loc 0'  │        0.671         │       0.683        │
+│    2    │              'Graphic Designer (11)'              │ 'sem 55 | ski 30 | exp 5 | edu 10 | loc 0'  │        0.924         │       0.924        │
+│    3    │                'Telemarketer (12)'                │ 'sem 55 | ski 30 | exp 5 | edu 10 | loc 0'  │        0.547         │       0.549        │
+│    4    │ 'Telecommunications Engineering Specialist (13)'  │ 'sem 55 | ski 30 | exp 5 | edu 10 | loc 0'  │        0.313         │       0.313        │
+│    5    │ 'Network and Computer Systems Administrator (15)' │ 'sem 55 | ski 30 | exp 5 | edu 10 | loc 0'  │        0.906         │       0.906        │
+│    6    │               'Chief Executive (5)'               │ 'sem 60 | ski 10 | exp 15 | edu 5 | loc 10' │        0.475         │       0.234        │
+└─────────┴───────────────────────────────────────────────────┴─────────────────────────────────────────────┴──────────────────────┴────────────────────┘
+   mean held-out nDCG@10: default 0.638  vs  tuned 0.598
+   best weights on ALL jobs (descriptive only, can be over-fitted): {"semantic":0.55,"skills":0.3,"experience":0.05,"education":0.1,"location":0}  nDCG@10 0.65  (1 equally good weight sets)
+   -> no clear gain on unseen jobs: keep the default weights (report this honestly).
+
+4) SCORE DISTRIBUTION of Hybrid (embeddings) by true relevance
+┌─────────────────────┬──────┬──────┬──────┐
+│       (index)       │ mean │ min  │ max  │
+├─────────────────────┼──────┼──────┼──────┤
+│ relevance 0 (n=435) │ 40.5 │ 9.5  │ 89.7 │
+│ relevance 1 (n=46)  │ 57.8 │ 38.4 │ 87.1 │
+│ relevance 2 (n=22)  │ 66.4 │ 25.9 │ 90.6 │
+│ relevance 3 (n=15)  │ 77.5 │ 46.7 │  95  │
+└─────────────────────┴──────┴──────┴──────┘
+   suggested GREEN  (>= 80% of candidates above it are relevant): score >= 86: precision 0.818, recall 0.243, F1 0.375
+   suggested YELLOW (best F1 for finding relevant candidates):    score >= 73: precision 0.588, recall 0.541, F1 0.563
+
+5) RANKINGS AND ERRORS (Hybrid (embeddings)).  label = true relevance; "!" marks a wrong placement
+
+  Job 7 - Financial Manager
+    1. t_047.pdf    score  90.6  label 2    skills 3/3  years 2.8  edu master
+    2. t_038.pdf    score    90  label 3    skills 3/3  years 19.8  edu bachelor
+    3. t_062.pdf    score  80.4  label 3    skills 2/3  years 20.2  edu master
+    4. t_034.pdf    score  78.5  label 0 !  skills 2/3  years 14.2  edu unknown
+    5. t_010.pdf    score  76.6  label 0 !  skills 2/3  years 27.8  edu bachelor
+    6. t_056.pdf    score  73.6  label 2    skills 2/3  years 35  edu bachelor
+    7. t_012.pdf    score  73.3  label 2    skills 2/3  years 30.4  edu bachelor
+    8. t_074.pdf    score  73.3  label 0    skills 2/3  years 21.1  edu unknown
+   13. t_048.pdf    score  63.3  label 2 !  <- relevant CV ranked low
+   19. t_054.pdf    score  59.6  label 3 !  <- relevant CV ranked low
+   27. t_018.pdf    score  54.4  label 2 !  <- relevant CV ranked low
+
+  Job 8 - Database Administrator
+    1. t_066.pdf    score  89.7  label 0 !  skills 2/2  years 24.8  edu master
+    2. t_034.pdf    score  89.7  label 2    skills 2/2  years 14.2  edu unknown
+    3. t_071.pdf    score  87.1  label 1    skills 2/2  years 22.2  edu high school
+    4. t_068.pdf    score  75.6  label 1    skills 1/2  years 3.8  edu bachelor
+    5. t_072.pdf    score  75.5  label 0 !  skills 1/2  years 10.9  edu unknown
+    6. t_070.pdf    score  72.1  label 0    skills 1/2  years 37.8  edu unknown
+    7. t_055.pdf    score  69.6  label 0    skills 1/2  years 15.2  edu unknown
+    8. t_064.pdf    score  69.6  label 2    skills 1/2  years 28.8  edu master
+    9. t_039.pdf    score  67.5  label 2 !  <- relevant CV ranked low
+
+  Job 11 - Graphic Designer
+    1. t_052.pdf    score    95  label 3    skills 2/2  years 31.2  edu master
+    2. t_013.pdf    score  88.3  label 3    skills 2/2  years 21.8  edu bachelor
+    3. t_067.pdf    score  87.5  label 3    skills 2/2  years 26.9  edu bachelor
+    4. t_069.pdf    score    87  label 3    skills 2/2  years 16.8  edu bachelor
+    5. t_041.pdf    score  83.5  label 3    skills 2/2  years 35.9  edu master
+    6. t_010.pdf    score  74.9  label 0    skills 2/2  years 27.8  edu bachelor
+    7. t_054.pdf    score  70.6  label 0    skills 2/2  years 19.6  edu bachelor
+    8. t_040.pdf    score  66.9  label 0    skills 1/2  years 18.6  edu bachelor
+   52. t_061.pdf    score  25.9  label 2 !  <- relevant CV ranked low
+
+  Job 12 - Telemarketer
+    1. t_074.pdf    score  86.1  label 3    skills 4/4  years 21.1  edu unknown
+    2. t_034.pdf    score  85.4  label 0 !  skills 4/4  years 14.2  edu unknown
+    3. t_023.pdf    score  82.6  label 0 !  skills 3/4  years 22.8  edu unknown
+    4. t_016.pdf    score  72.9  label 0 !  skills 3/4  years 15.8  edu bachelor
+    5. t_019.pdf    score  72.8  label 0 !  skills 2/4  years 16.3  edu bachelor
+    6. t_010.pdf    score  71.6  label 0    skills 2/4  years 27.8  edu bachelor
+    7. t_054.pdf    score  71.6  label 0    skills 2/4  years 19.6  edu bachelor
+    8. t_040.pdf    score  70.8  label 1    skills 2/4  years 18.6  edu bachelor
+   11. t_027.pdf    score  66.2  label 2 !  <- relevant CV ranked low
+   14. t_058.pdf    score  65.1  label 2 !  <- relevant CV ranked low
+   21. t_049.pdf    score  61.8  label 2 !  <- relevant CV ranked low
+   26. t_007.pdf    score    60  label 2 !  <- relevant CV ranked low
+
+  Job 13 - Telecommunications Engineering Specialist
+    1. t_034.pdf    score  84.3  label 2    skills 2/2  years 14.2  edu unknown
+    2. t_006.pdf    score  73.9  label 1    skills 1/2  years 37.2  edu bachelor
+    3. t_065.pdf    score  72.3  label 0 !  skills 2/2  years 31.4  edu unknown
+    4. t_070.pdf    score  68.6  label 0 !  skills 1/2  years 37.8  edu unknown
+    5. t_038.pdf    score  67.5  label 0 !  skills 2/2  years 19.8  edu bachelor
+    6. t_047.pdf    score  65.8  label 0    skills 2/2  years 2.8  edu master
+    7. t_045.pdf    score  65.6  label 0    skills 1/2  years 13.2  edu master
+    8. t_016.pdf    score    65  label 0    skills 1/2  years 15.8  edu bachelor
+   21. t_055.pdf    score  46.7  label 3 !  <- relevant CV ranked low
+   55. t_073.pdf    score  31.6  label 2 !  <- relevant CV ranked low
+
+  Job 15 - Network and Computer Systems Administrator
+    1. t_070.pdf    score  91.5  label 3    skills 4/4  years 37.8  edu unknown
+    2. t_072.pdf    score  83.1  label 2    skills 3/4  years 10.9  edu unknown
+    3. t_053.pdf    score  77.6  label 2    skills 2/4  years 22.8  edu unknown
+    4. t_057.pdf    score  74.7  label 3    skills 3/4  years 10.2  edu unknown
+    5. t_071.pdf    score  73.5  label 3    skills 2/4  years 22.2  edu high school
+    6. t_066.pdf    score  73.4  label 2    skills 2/4  years 24.8  edu master
+    7. t_006.pdf    score  72.8  label 1    skills 2/4  years 37.2  edu bachelor
+    8. t_034.pdf    score  62.9  label 2    skills 1/4  years 14.2  edu unknown
+    9. t_003.pdf    score  56.9  label 3 !  <- relevant CV ranked low
+
+  Job 5 - Chief Executive
+    1. t_047.pdf    score  84.2  label 0 !  skills 2/2  years 2.8  edu master
+    2. t_034.pdf    score  82.9  label 2    skills 2/2  years 14.2  edu unknown
+    3. t_062.pdf    score  74.1  label 1    skills 1/2  years 20.2  edu master
+    4. t_038.pdf    score  73.6  label 1    skills 2/2  years 19.8  edu bachelor
+    5. t_021.pdf    score  68.8  label 0 !  skills 1/2  years 17.1  edu master
+    6. t_023.pdf    score  66.8  label 1    skills 1/2  years 22.8  edu unknown
+    7. t_042.pdf    score  65.5  label 1    skills 1/2  years 27.3  edu unknown
+    8. t_010.pdf    score  63.7  label 0    skills 1/2  years 27.8  edu bachelor
+    9. t_065.pdf    score  61.9  label 3 !  <- relevant CV ranked low
+   10. t_045.pdf    score  61.5  label 2 !  <- relevant CV ranked low
+   43. t_064.pdf    score  42.5  label 2 !  <- relevant CV ranked low
+
+Saved eval/results/results_test_final.json and eval/results/report_test_final.md

@@ -1,0 +1,20 @@
+Join our team as a Software Developer! We build web applications for our clients.
+
+Responsibilities:
+- Design, develop and maintain web applications
+- Work with REST APIs and databases
+- Collaborate with the team using Agile methods
+
+Qualifications:
+- 2+ years of experience with JavaScript and Node.js
+- Experience with SQL databases such as MySQL
+- Familiarity with React and Git
+- Bachelor degree in Computer Science
+
+Preferred Skills:
+- Docker and AWS
+- Experience with microservices
+
+Benefits:
+- Flexible hours
+- Health insurance

@@ -1,0 +1,115 @@
+CVs: 28   jobs: 4   label rows missing (treated as 0): 0
+  job 14 Software Developer: 4 relevant CVs (relevance >= 2) out of 28
+  job 2 Dental Hygienist: 4 relevant CVs (relevance >= 2) out of 28
+  job 3 Web Administrator: 4 relevant CVs (relevance >= 2) out of 28
+  job 16 Lawyer: 4 relevant CVs (relevance >= 2) out of 28
+
+Loading embedding model (first run downloads it)...
+
+1) METHOD COMPARISON (mean over jobs; ties averaged between worst and best order)
+┌─────────┬───────────────────────────────┬───────┬──────┬─────────┬─────┬──────────┐
+│ (index) │            method             │  P@3  │ P@5  │ nDCG@10 │ MRR │ Spearman │
+├─────────┼───────────────────────────────┼───────┼──────┼─────────┼─────┼──────────┤
+│    0    │   'TF-IDF keyword baseline'   │ 0.667 │ 0.65 │  0.889  │  1  │  0.647   │
+│    1    │      'Skill match only'       │ 0.708 │ 0.6  │  0.787  │  1  │  0.622   │
+│    2    │       'Embeddings only'       │ 0.833 │ 0.75 │  0.88   │  1  │  0.659   │
+│    3    │ 'Hybrid (lexical similarity)' │ 0.833 │ 0.7  │  0.908  │  1  │  0.712   │
+│    4    │     'Hybrid (embeddings)'     │   1   │ 0.8  │  0.935  │  1  │  0.692   │
+└─────────┴───────────────────────────────┴───────┴──────┴─────────┴─────┴──────────┘
+
+   nDCG@10 per job
+┌─────────┬───────────────────────────────┬────────────────────┬──────────────────┬───────────────────┬────────┐
+│ (index) │            method             │ Software Developer │ Dental Hygienist │ Web Administrator │ Lawyer │
+├─────────┼───────────────────────────────┼────────────────────┼──────────────────┼───────────────────┼────────┤
+│    0    │   'TF-IDF keyword baseline'   │       0.901        │      0.922       │       0.832       │ 0.902  │
+│    1    │      'Skill match only'       │       0.757        │      0.908       │       0.68        │ 0.803  │
+│    2    │       'Embeddings only'       │       0.898        │      0.821       │       0.974       │ 0.828  │
+│    3    │ 'Hybrid (lexical similarity)' │       0.863        │      0.927       │       0.897       │ 0.943  │
+│    4    │     'Hybrid (embeddings)'     │       0.906        │      0.945       │       0.964       │ 0.927  │
+└─────────┴───────────────────────────────┴────────────────────┴──────────────────┴───────────────────┴────────┘
+
+2) ABLATION of Hybrid (embeddings) (mean nDCG@10 over jobs; a large drop means the component matters)
+┌──────────────────────────────────┬────────┐
+│             (index)              │ Values │
+├──────────────────────────────────┼────────┤
+│ all components (default weights) │ 0.935  │
+│         without semantic         │ 0.861  │
+│          without skills          │ 0.955  │
+│        without experience        │  0.94  │
+│        without education         │  0.94  │
+│         without location         │ 0.935  │
+│          semantic only           │ 0.905  │
+│           skills only            │ 0.787  │
+│         experience only          │ 0.916  │
+│          education only          │ 0.548  │
+│          location only           │ 0.693  │
+└──────────────────────────────────┴────────┘
+
+3) WEIGHT TUNING with leave-one-job-out cross-validation, weights constrained to {"semantic":[0.2,0.6],"skills":[0.1,0.5],"experience":[0.05,0.25],"education":[0,0.2],"location":[0,0.1]}
+┌─────────┬───────────────────────────┬──────────────────────────────────────────────┬──────────────────────┬────────────────────┐
+│ (index) │       held-out job        │      weights learned on the other jobs       │ default weights nDCG │ tuned weights nDCG │
+├─────────┼───────────────────────────┼──────────────────────────────────────────────┼──────────────────────┼────────────────────┤
+│    0    │ 'Software Developer (14)' │ 'sem 40 | ski 10 | exp 25 | edu 15 | loc 10' │        0.906         │       0.944        │
+│    1    │  'Dental Hygienist (2)'   │ 'sem 55 | ski 10 | exp 20 | edu 10 | loc 5'  │        0.945         │       0.964        │
+│    2    │  'Web Administrator (3)'  │ 'sem 55 | ski 10 | exp 20 | edu 15 | loc 0'  │        0.964         │        0.96        │
+│    3    │       'Lawyer (16)'       │ 'sem 50 | ski 10 | exp 15 | edu 15 | loc 10' │        0.927         │       0.958        │
+└─────────┴───────────────────────────┴──────────────────────────────────────────────┴──────────────────────┴────────────────────┘
+   mean held-out nDCG@10: default 0.936  vs  tuned 0.956
+   best weights on ALL jobs (descriptive only, can be over-fitted): {"semantic":0.5,"skills":0.1,"experience":0.15,"education":0.15,"location":0.1}  nDCG@10 0.98  (1 equally good weight sets)
+   -> tuning helps on unseen jobs. Adopt new weights only if they are plausible and stable across the folds above.
+
+4) SCORE DISTRIBUTION of Hybrid (embeddings) by true relevance
+┌────────────────────┬──────┬──────┬──────┐
+│      (index)       │ mean │ min  │ max  │
+├────────────────────┼──────┼──────┼──────┤
+│ relevance 0 (n=88) │ 21.5 │ 7.5  │ 46.4 │
+│ relevance 1 (n=8)  │ 46.5 │ 34.3 │ 55.5 │
+│ relevance 2 (n=8)  │ 63.7 │  53  │ 76.2 │
+│ relevance 3 (n=8)  │ 73.2 │ 48.2 │ 95.8 │
+└────────────────────┴──────┴──────┴──────┘
+   suggested GREEN  (>= 80% of candidates above it are relevant): score >= 48: precision 0.8, recall 1, F1 0.889
+   suggested YELLOW (best F1 for finding relevant candidates):    score >= 51: precision 0.882, recall 0.938, F1 0.909
+
+5) RANKINGS AND ERRORS (Hybrid (embeddings)).  label = true relevance; "!" marks a wrong placement
+
+  Job 14 - Software Developer
+    1. dev_01.txt   score  95.8  label 3    skills 8/8  years 9.8  edu bachelor
+    2. dev_03.txt   score  59.2  label 2    skills 3/8  years 0.3  edu bachelor
+    3. dev_04.txt   score  54.1  label 2    skills 2/8  years 10.8  edu master
+    4. web_01.txt   score    50  label 1    skills 1/8  years 9.8  edu bachelor
+    5. dev_02.txt   score  48.2  label 3    skills 0/8  years 10.8  edu bachelor
+    6. web_04.txt   score  45.7  label 0    skills 0/8  years 13.8  edu bachelor
+    7. dev_06.txt   score  45.6  label 0    skills 8/8  years 5.8  edu bachelor
+    8. web_02.txt   score  43.1  label 1    skills 0/8  years 9.8  edu bachelor
+
+  Job 2 - Dental Hygienist
+    1. dent_01.txt  score  89.4  label 3    skills 9/9  years 10.8  edu bachelor
+    2. dent_03.txt  score  76.2  label 2    skills 6/9  years 1  edu bachelor
+    3. dent_04.txt  score  75.1  label 2    skills 5/9  years 13.8  edu high school
+    4. dent_02.txt  score  67.8  label 3    skills 2/9  years 11.8  edu bachelor
+    5. dent_05.txt  score  55.5  label 1    skills 5/9  years 4  edu bachelor
+    6. dent_06.txt  score  36.6  label 0    skills 9/9  years 4.8  edu bachelor
+    7. dent_07.txt  score  33.7  label 0    skills 0/9  years 9.6  edu bachelor
+    8. law_04.txt   score  25.1  label 0    skills 0/9  years 13.8  edu master
+
+  Job 3 - Web Administrator
+    1. web_01.txt   score  93.8  label 3    skills 17/18  years 9.8  edu bachelor
+    2. web_04.txt   score  59.6  label 2    skills 4/18  years 13.8  edu bachelor
+    3. web_02.txt   score  57.1  label 3    skills 0/18  years 9.8  edu bachelor
+    4. web_03.txt   score    53  label 2    skills 4/18  years 2.3  edu bachelor
+    5. dev_01.txt   score  50.3  label 1    skills 3/18  years 9.8  edu bachelor
+    6. web_05.txt   score  47.7  label 1    skills 2/18  years 5  edu bachelor
+    7. dev_03.txt   score  39.8  label 0    skills 3/18  years 0.3  edu bachelor
+    8. web_07.txt   score  38.9  label 0    skills 0/18  years 11.8  edu bachelor
+
+  Job 16 - Lawyer
+    1. law_01.txt   score  80.3  label 3    skills 5/7  years 11.8  edu master
+    2. law_03.txt   score  68.6  label 2    skills 2/7  years 3.1  edu master
+    3. law_04.txt   score  63.8  label 2    skills 4/7  years 13.8  edu master
+    4. law_05.txt   score  53.8  label 1    skills 1/7  years 10.8  edu bachelor
+    5. law_02.txt   score  53.4  label 3    skills 0/7  years 12.8  edu master
+    6. law_06.txt   score  46.4  label 0    skills 7/7  years 6.8  edu master
+    7. law_07.txt   score  34.9  label 0    skills 0/7  years 10.2  edu master
+    8. dent_07.txt  score  30.3  label 0    skills 0/7  years 9.6  edu bachelor
+
+Saved eval/results/results_unknownexp.json and eval/results/report_unknownexp.md

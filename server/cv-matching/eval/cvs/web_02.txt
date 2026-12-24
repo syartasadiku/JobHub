@@ -1,0 +1,15 @@
+Priya Nair
+Denver, CO
+
+PROFILE
+Keeps company websites fast, secure and online. Works between the development team and the people who use the sites.
+
+EXPERIENCE
+Website Operations Engineer, Summit Digital         Aug 2019 - Present
+Sets up and looks after the machines that serve our websites, installs updates and security fixes, and watches the monitoring dashboards so problems are fixed before visitors notice. Gives editors access to the content platform, restores sites from copies when something breaks, and writes small scripts to automate routine work. Answers questions from staff and customers about site problems, and reports on visitor numbers to help decide on improvements.
+
+Support Technician, Denver Web Services             2017 - 2019
+Troubleshooting for hosted sites and email.
+
+EDUCATION
+Bachelor degree in Computer Information Technology

@@ -1,0 +1,57 @@
+Folder: C:\Users\USER\Documents\ubt\JobHub\server\cv-matching\eval\cvs
+Found 28 files: 28 readable (pdf/docx/txt), 0 not supported
+┌─────────┬───────────────┬───────┬──────┬────────┬───────┬───────────────┬────────┬──────────────────────────────────────────────┐
+│ (index) │     file      │ words │ lang │ skills │ years │      edu      │ status │                    flags                     │
+├─────────┼───────────────┼───────┼──────┼────────┼───────┼───────────────┼────────┼──────────────────────────────────────────────┤
+│    0    │ 'dent_01.txt' │  109  │ 'en' │   9    │ 10.8  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│    1    │ 'dent_02.txt' │  121  │ 'en' │   2    │ 11.8  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│    2    │ 'dent_03.txt' │  67   │ 'en' │   6    │   1   │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│    3    │ 'dent_04.txt' │  75   │ 'en' │   6    │ 13.8  │ 'high school' │ 'WARN' │                 'very-short'                 │
+│    4    │ 'dent_05.txt' │  68   │ 'en' │   5    │   4   │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│    5    │ 'dent_06.txt' │  48   │ 'en' │   10   │  4.8  │  'bachelor'   │ 'FAIL' │ 'no-text (scanned image? OCR not supported)' │
+│    6    │ 'dent_07.txt' │  54   │ 'en' │   4    │  9.6  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│    7    │ 'dev_01.txt'  │  119  │ 'en' │   12   │  9.8  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│    8    │ 'dev_02.txt'  │  123  │ 'en' │   0    │ 10.8  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│    9    │ 'dev_03.txt'  │  80   │ 'en' │   6    │  0.3  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│   10    │ 'dev_04.txt'  │  82   │ 'en' │   11   │ 10.8  │   'master'    │ 'WARN' │                 'very-short'                 │
+│   11    │ 'dev_05.txt'  │  72   │ 'en' │   2    │  9.8  │ 'high school' │ 'WARN' │                 'very-short'                 │
+│   12    │ 'dev_06.txt'  │  53   │ 'en' │   22   │  5.8  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│   13    │ 'dev_07.txt'  │  64   │ 'en' │   2    │ 10.8  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│   14    │ 'law_01.txt'  │  106  │ 'en' │   7    │ 11.8  │   'master'    │ 'WARN' │                 'very-short'                 │
+│   15    │ 'law_02.txt'  │  108  │ 'en' │   0    │ 12.8  │   'master'    │ 'WARN' │                 'very-short'                 │
+│   16    │ 'law_03.txt'  │  62   │ 'en' │   2    │  3.1  │   'master'    │ 'WARN' │                 'very-short'                 │
+│   17    │ 'law_04.txt'  │  69   │ 'en' │   5    │ 13.8  │   'master'    │ 'WARN' │                 'very-short'                 │
+│   18    │ 'law_05.txt'  │  64   │ 'en' │   2    │ 10.8  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│   19    │ 'law_06.txt'  │  48   │ 'en' │   13   │  6.8  │   'master'    │ 'FAIL' │ 'no-text (scanned image? OCR not supported)' │
+│   20    │ 'law_07.txt'  │  51   │ 'en' │   0    │ 10.2  │   'master'    │ 'WARN' │                 'very-short'                 │
+│   21    │ 'web_01.txt'  │  122  │ 'en' │   18   │  9.8  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│   22    │ 'web_02.txt'  │  124  │ 'en' │   0    │  9.8  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│   23    │ 'web_03.txt'  │  57   │ 'en' │   5    │  2.3  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│   24    │ 'web_04.txt'  │  77   │ 'en' │   8    │ 13.8  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│   25    │ 'web_05.txt'  │  69   │ 'en' │   4    │   5   │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+│   26    │ 'web_06.txt'  │  52   │ 'en' │   21   │  4.8  │ 'high school' │ 'WARN' │                 'very-short'                 │
+│   27    │ 'web_07.txt'  │  56   │ 'en' │   0    │ 11.8  │  'bachelor'   │ 'WARN' │                 'very-short'                 │
+└─────────┴───────────────┴───────┴──────┴────────┴───────┴───────────────┴────────┴──────────────────────────────────────────────┘
+
+SUMMARY: 28 CVs checked | OK 0 | WARN 26 | FAIL 2
+flags: {"very-short":26,"no-text":2}
+languages: {"en":28}
+Saved tools/resume_check.csv
+
+RANKING against job 14 (Software Developer)
+  required skills: javascript, java, c++, hibernate, angular, git, agile, test-driven development
+  preferred skills: aws, azure, google cloud, problem solving, leadership | minYears: 0 | education level: bachelor | location: Ferizaj
+┌─────────┬──────┬──────────────┬───────┬──────────┬────────┬────────────┬───────────┬──────────┬─────────┬─────────────┐
+│ (index) │ rank │     file     │ score │ semantic │ skills │ experience │ education │ location │ matched │ claimedOnly │
+├─────────┼──────┼──────────────┼───────┼──────────┼────────┼────────────┼───────────┼──────────┼─────────┼─────────────┤
+│    0    │  1   │ 'dev_01.txt' │ 95.79 │   98.6   │   90   │    95.7    │    100    │   100    │  '8/8'  │      0      │
+│    1    │  2   │ 'dev_03.txt' │ 59.19 │   82.7   │  31.9  │    10.2    │    100    │   100    │  '3/8'  │      0      │
+│    2    │  3   │ 'dev_04.txt' │ 54.05 │   67.8   │  26.3  │    60.3    │    100    │    0     │  '2/8'  │      0      │
+│    3    │  4   │ 'web_01.txt' │ 49.99 │   67.2   │  15.6  │    56.1    │    100    │    0     │  '1/8'  │      0      │
+│    4    │  5   │ 'dev_02.txt' │ 48.16 │   75.4   │   0    │    53.3    │    100    │    0     │  '0/8'  │      0      │
+│    5    │  6   │ 'web_04.txt' │ 45.69 │   62.2   │   10   │    52.1    │    100    │    0     │  '0/8'  │      0      │
+│    6    │  7   │ 'dev_06.txt' │ 45.59 │   19.8   │   50   │    51.2    │    100    │   100    │  '8/8'  │      8      │
+│    7    │  8   │ 'web_02.txt' │ 43.13 │   64.4   │   0    │    49.1    │    100    │    0     │  '0/8'  │      0      │
+└─────────┴──────┴──────────────┴───────┴──────────┴────────┴────────────┴───────────┴──────────┴─────────┴─────────────┘
+  matched = required skills found anywhere in the CV; claimedOnly = of those, only listed (half credit)
+Saved tools/job_14_ranking.csv

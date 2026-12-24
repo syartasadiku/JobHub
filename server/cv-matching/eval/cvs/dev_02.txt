@@ -1,0 +1,18 @@
+Elira Hoxha
+Prishtine, Kosovo
+
+PROFILE
+Engineer who designs and builds server-side applications and browser interfaces for online services. Comfortable moving between languages and picking the right tool for the problem.
+
+WORK HISTORY
+Application Engineer, Brightware                    2018 - Present
+Designed and implemented backend services and the customer-facing web interface of a booking platform. Wrote automated tests before the implementation, reviewed colleagues' code, and shipped small increments every two weeks together with product owners. Optimised slow database queries and kept the codebase tidy and documented.
+
+Junior Programmer, Orbit Systems                    2016 - 2018
+Implemented new features and bug fixes for an internal ERP system, working with a relational database and a version control system.
+
+EDUCATION
+Bachelor's degree in Software Engineering, University of Prishtina
+
+LANGUAGES
+Albanian, English
